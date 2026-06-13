@@ -590,14 +590,14 @@ export default function MonthlyHistoryPage() {
                     <Table>
                       <TableHeader>
                         <TableRow className="border-b dark:border-zinc-800/80">
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Order ID</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Date</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Customer Name</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Items Sold</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Payment Status</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400">Fulfillment Status</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400 text-right">Total Invoice</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-400 text-right">Action</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Order ID</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Date</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Customer Name</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Items Sold</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Payment Status</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Fulfillment Status</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 text-right whitespace-nowrap">Total Invoice</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-400 text-right whitespace-nowrap">Action</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -608,17 +608,17 @@ export default function MonthlyHistoryPage() {
                               key={order.id}
                               className="border-b dark:border-zinc-800/50 hover:bg-gray-100/30 dark:hover:bg-zinc-900/30 transition duration-150"
                             >
-                              <TableCell className="font-bold text-xs">#{order.id}</TableCell>
-                              <TableCell className="text-xs font-semibold text-gray-500">
+                              <TableCell className="font-bold text-xs whitespace-nowrap">#{order.id}</TableCell>
+                              <TableCell className="text-xs font-semibold text-gray-500 whitespace-nowrap">
                                 {new Date(order.createdAt).toLocaleDateString()}
                               </TableCell>
-                              <TableCell className="text-xs font-bold text-gray-900 dark:text-zinc-200">
+                              <TableCell className="text-xs font-bold text-gray-900 dark:text-zinc-200 whitespace-nowrap">
                                 {order.fullName}
                               </TableCell>
-                              <TableCell className="text-xs font-bold text-center bg-gray-100 dark:bg-zinc-900 rounded-md py-0.5 px-2 w-fit">
+                              <TableCell className="text-xs font-bold text-center bg-gray-100 dark:bg-zinc-900 rounded-md py-0.5 px-2 w-fit whitespace-nowrap">
                                 {totalUnits}
                               </TableCell>
-                              <TableCell className="text-xs font-semibold">
+                              <TableCell className="text-xs font-semibold whitespace-nowrap">
                                 <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
                                   order.paymentStatus === 'paid' 
                                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-450' 
@@ -627,7 +627,7 @@ export default function MonthlyHistoryPage() {
                                   {order.paymentStatus}
                                 </span>
                               </TableCell>
-                              <TableCell className="text-xs font-semibold">
+                              <TableCell className="text-xs font-semibold whitespace-nowrap">
                                 <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
                                   order.status === 'delivered' 
                                     ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' 
@@ -636,10 +636,10 @@ export default function MonthlyHistoryPage() {
                                   {order.status}
                                 </span>
                               </TableCell>
-                              <TableCell className="text-xs font-extrabold text-right text-gray-950 dark:text-white">
+                              <TableCell className="text-xs font-extrabold text-right text-gray-950 dark:text-white whitespace-nowrap">
                                 ${parseFloat(order.totalAmount).toFixed(2)}
                               </TableCell>
-                              <TableCell className="text-right">
+                              <TableCell className="text-right whitespace-nowrap">
                                 <button
                                   onClick={() => setSelectedOrder(order)}
                                   className="p-1 px-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-600 dark:text-zinc-300 rounded-lg text-[10px] font-bold transition cursor-pointer"

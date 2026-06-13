@@ -471,7 +471,7 @@ export default function BusinessManagementPage() {
             <h3 className="font-extrabold text-sm uppercase tracking-wider">Target Margin & Retail Pricing Calculator</h3>
           </div>
           
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label className="text-[9px] font-black uppercase text-gray-400">Supplier Unit Cost ($)</label>
               <Input 
@@ -492,7 +492,7 @@ export default function BusinessManagementPage() {
             </div>
           </div>
 
-          <div className="p-4 bg-blue-500/5 dark:bg-blue-500/10 rounded-2xl border border-blue-500/10 grid grid-cols-2 gap-4 text-xs font-semibold">
+          <div className="p-4 bg-blue-500/5 dark:bg-blue-500/10 rounded-2xl border border-blue-500/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold">
             <div>
               <span className="text-[9px] font-black uppercase text-blue-650 dark:text-blue-400 block mb-0.5">Recommended Selling Price</span>
               <span className="text-lg font-black text-gray-900 dark:text-white">${calcRRP}</span>
@@ -511,7 +511,7 @@ export default function BusinessManagementPage() {
             <h3 className="font-extrabold text-sm uppercase tracking-wider">Discounts Profitability Simulator</h3>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1">
               <label className="text-[9px] font-black uppercase text-gray-400">Normal RRP ($)</label>
               <Input 
@@ -541,7 +541,7 @@ export default function BusinessManagementPage() {
             </div>
           </div>
 
-          <div className="p-4 bg-purple-500/5 dark:bg-purple-500/10 rounded-2xl border border-purple-500/10 grid grid-cols-3 gap-2 text-xs font-semibold text-center sm:text-left">
+          <div className="p-4 bg-purple-500/5 dark:bg-purple-500/10 rounded-2xl border border-purple-500/10 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-center sm:text-left">
             <div>
               <span className="text-[9px] font-black uppercase text-purple-655 dark:text-purple-400 block mb-0.5">Promo Price</span>
               <span className="text-sm font-black text-gray-950 dark:text-white">${simResults.discountedPrice}</span>
@@ -573,21 +573,21 @@ export default function BusinessManagementPage() {
             <Table>
               <TableHeader>
                 <TableRow className="border-b dark:border-zinc-800">
-                  <TableHead className="font-bold text-xs uppercase text-gray-400">Product Name</TableHead>
-                  <TableHead className="font-bold text-xs uppercase text-gray-400 text-center">Sold</TableHead>
-                  <TableHead className="font-bold text-xs uppercase text-gray-400">Revenue</TableHead>
-                  <TableHead className="font-bold text-xs uppercase text-gray-400">Profit</TableHead>
-                  <TableHead className="font-bold text-xs uppercase text-gray-400 text-right">Margin %</TableHead>
+                  <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Product Name</TableHead>
+                  <TableHead className="font-bold text-xs uppercase text-gray-400 text-center whitespace-nowrap">Sold</TableHead>
+                  <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Revenue</TableHead>
+                  <TableHead className="font-bold text-xs uppercase text-gray-400 whitespace-nowrap">Profit</TableHead>
+                  <TableHead className="font-bold text-xs uppercase text-gray-400 text-right whitespace-nowrap">Margin %</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {topSellers.map((prod) => (
                   <TableRow key={prod.id} className="border-b dark:border-zinc-800/50 hover:bg-gray-50/50 dark:hover:bg-zinc-800/20 transition-colors">
-                    <TableCell className="font-bold text-xs max-w-[200px] truncate">{prod.name}</TableCell>
-                    <TableCell className="text-xs font-bold text-center bg-gray-50 dark:bg-zinc-950 rounded-lg py-1 px-2.5 w-fit mx-auto">{prod.count}</TableCell>
-                    <TableCell className="text-xs font-extrabold">${prod.revenue.toFixed(2)}</TableCell>
-                    <TableCell className="text-xs font-extrabold text-emerald-600 dark:text-emerald-450">${prod.profit.toFixed(2)}</TableCell>
-                    <TableCell className="text-xs font-black text-right text-gray-500">
+                    <TableCell className="font-bold text-xs max-w-[200px] min-w-[200px] truncate">{prod.name}</TableCell>
+                    <TableCell className="text-xs font-bold text-center bg-gray-50 dark:bg-zinc-950 rounded-lg py-1 px-2.5 w-fit mx-auto whitespace-nowrap">{prod.count}</TableCell>
+                    <TableCell className="text-xs font-extrabold whitespace-nowrap">${prod.revenue.toFixed(2)}</TableCell>
+                    <TableCell className="text-xs font-extrabold text-emerald-600 dark:text-emerald-450 whitespace-nowrap">${prod.profit.toFixed(2)}</TableCell>
+                    <TableCell className="text-xs font-black text-right text-gray-500 whitespace-nowrap">
                       {prod.revenue > 0 ? `${((prod.profit / prod.revenue) * 100).toFixed(0)}%` : '0%'}
                     </TableCell>
                   </TableRow>

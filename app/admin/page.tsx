@@ -863,14 +863,14 @@ export default function AdminPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-b dark:border-zinc-800">
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Image</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Name</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Category</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Brand</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Price</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Stock</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Discount</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right">Actions</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Image</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Name</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Category</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Brand</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Price</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Stock</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Discount</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right whitespace-nowrap">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1000,14 +1000,14 @@ export default function AdminPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-b dark:border-zinc-800">
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">ID</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Customer</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Date</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Total</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Method</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Payment</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Fulfillment</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right">Actions</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">ID</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Customer</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Date</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Total</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Method</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Payment</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Fulfillment</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right whitespace-nowrap">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1115,11 +1115,11 @@ export default function AdminPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-b dark:border-zinc-800">
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">User ID</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Email Address</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Joined Date</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500">Access Level Role</TableHead>
-                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right">Actions</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">User ID</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Email Address</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Joined Date</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Access Level Role</TableHead>
+                      <TableHead className="font-bold text-xs uppercase text-gray-500 text-right whitespace-nowrap">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1216,11 +1216,11 @@ export default function AdminPage() {
                     <Table>
                       <TableHeader>
                         <TableRow className="border-b dark:border-zinc-800">
-                          <TableHead className="font-bold text-xs uppercase text-gray-500">Product ID</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-500">Tagline</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-500">Expires</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-500">Active</TableHead>
-                          <TableHead className="font-bold text-xs uppercase text-gray-500 text-right">Actions</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Product ID</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Tagline</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Expires</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-500 whitespace-nowrap">Active</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-gray-500 text-right whitespace-nowrap">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>

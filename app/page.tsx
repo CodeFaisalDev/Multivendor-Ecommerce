@@ -288,8 +288,8 @@ export default function Home() {
               </div>
 
               {/* Slider Main Layout */}
-              <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 z-10 flex-1 my-6">
-                <div className="md:col-span-7 space-y-5 text-left">
+              <div className="flex flex-col-reverse md:grid md:grid-cols-12 items-center gap-8 z-10 flex-1 my-6">
+                <div className="md:col-span-7 space-y-5 text-center md:text-left mt-6 md:mt-0">
                   <motion.h1
                     key={activeBannerIdx}
                     initial={{ opacity: 0, y: 15 }}
@@ -299,7 +299,7 @@ export default function Home() {
                   >
                     {currentBanner.title}
                   </motion.h1>
-                  <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-md">
+                  <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-md mx-auto md:mx-0">
                     Experience state-of-the-art design, premium sound reproduction, and ultimate structural build. Available for immediate shipping.
                   </p>
                   <div className="pt-2">
@@ -316,7 +316,7 @@ export default function Home() {
                 </div>
 
                 {/* Slider Image Showcase */}
-                <div className="md:col-span-5 flex justify-center relative">
+                <div className="md:col-span-5 flex justify-center relative w-full pt-4 md:pt-0">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeBannerIdx}
@@ -326,7 +326,7 @@ export default function Home() {
                       transition={{ duration: 0.55, ease: 'easeOut' }}
                       src={currentBanner.imageUrl}
                       alt={currentBanner.title}
-                      className="w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-2xl filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.25)] md:group-hover:scale-105 transition-transform duration-500"
+                      className="w-56 h-56 sm:w-80 sm:h-80 object-cover rounded-2xl filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.25)] md:group-hover:scale-105 transition-transform duration-500"
                     />
                   </AnimatePresence>
                 </div>
@@ -402,10 +402,10 @@ export default function Home() {
                 <div className="absolute -top-20 -right-20 w-72 h-72 bg-orange-300/25 dark:bg-orange-900/10 rounded-full blur-3xl"></div>
                 <div className="absolute -bottom-12 -left-12 w-52 h-52 bg-yellow-300/15 dark:bg-yellow-900/10 rounded-full blur-3xl"></div>
 
-                <div className="relative z-10 p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div className="relative z-10 p-8 sm:p-12 flex flex-col-reverse md:grid md:grid-cols-12 gap-8 items-center">
                   {/* Left: text info */}
-                  <div className="md:col-span-7 space-y-5 text-left">
-                    <div className="inline-flex items-center space-x-2 bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow">
+                  <div className="md:col-span-7 space-y-5 text-center md:text-left mt-6 md:mt-0 w-full">
+                    <div className="inline-flex items-center space-x-2 bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow mx-auto md:mx-0">
                       <Zap className="w-3.5 h-3.5 animate-pulse" />
                       <span>Today&apos;s Hot Product</span>
                     </div>
@@ -417,19 +417,19 @@ export default function Home() {
                       <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 dark:text-white mt-1 leading-tight">
                         {hotProductItem.name}
                       </h2>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 font-semibold mt-3 max-w-md leading-relaxed">
+                      <p className="text-sm text-gray-600 dark:text-gray-400 font-semibold mt-3 max-w-md leading-relaxed mx-auto md:mx-0">
                         {hotProductItem.description}
                       </p>
                     </div>
 
                     {/* Tagline badge */}
-                    <div className="inline-flex items-center space-x-2 bg-white dark:bg-zinc-800 border border-orange-200 dark:border-zinc-700 rounded-xl px-4 py-2 text-xs font-bold text-orange-700 dark:text-orange-400 shadow-sm">
+                    <div className="inline-flex items-center justify-center space-x-2 bg-white dark:bg-zinc-800 border border-orange-200 dark:border-zinc-700 rounded-xl px-4 py-2 text-xs font-bold text-orange-700 dark:text-orange-400 shadow-sm mx-auto md:mx-0">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{hotProductData.tagline}</span>
                     </div>
 
                     {/* Pricing */}
-                    <div className="flex items-baseline space-x-3">
+                    <div className="flex items-baseline justify-center md:justify-start space-x-3">
                       <span className="text-4xl font-black text-gray-900 dark:text-white">${hotProductItem.price}</span>
                       {hotProductItem.compareAtPrice && (
                         <span className="text-lg text-gray-400 line-through">${hotProductItem.compareAtPrice}</span>
@@ -443,7 +443,7 @@ export default function Home() {
 
                     {/* Deal expiry / Countdown */}
                     {hotProductData.expiresAt && (
-                      <div className="flex items-center space-x-3 text-xs font-bold text-gray-600 dark:text-gray-400">
+                      <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 text-xs font-bold text-gray-600 dark:text-gray-400">
                         <span className="text-[10px] font-black uppercase tracking-wider text-orange-700 dark:text-orange-400">Ends In:</span>
                         {hotProductCountdown && hotProductCountdown.expired ? (
                           <span className="bg-red-100 text-red-700 px-3 py-1 rounded-lg">Deal Expired</span>
@@ -466,18 +466,18 @@ export default function Home() {
                     )}
 
                     {/* CTAs */}
-                    <div className="flex items-center space-x-3 pt-2">
+                    <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start space-y-3 sm:space-y-0 sm:space-x-3 pt-2">
                       <button
                         onClick={() => addToCart(hotProductItem, 1, hotProductItem.colors[0] || '#000')}
                         disabled={hotProductCountdown?.expired}
-                        className="inline-flex items-center space-x-2 bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-7 py-3.5 rounded-full transition shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-7 py-3.5 rounded-full transition shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <ShoppingBag className="w-4 h-4" />
                         <span>Add to Cart</span>
                       </button>
                       <Link
                         href={`/products/${hotProductItem.id}`}
-                        className="inline-flex items-center space-x-2 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-900 dark:text-white font-bold px-6 py-3.5 rounded-full border border-gray-200 dark:border-zinc-700 transition shadow-sm text-sm"
+                        className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-900 dark:text-white font-bold px-6 py-3.5 rounded-full border border-gray-200 dark:border-zinc-700 transition shadow-sm text-sm"
                       >
                         <span>View Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -486,7 +486,7 @@ export default function Home() {
                   </div>
 
                   {/* Right: product image */}
-                  <div className="md:col-span-5 flex justify-center items-center relative">
+                  <div className="md:col-span-5 flex justify-center items-center relative w-full pt-4 md:pt-0">
                     <div className="relative">
                       <div className="absolute -top-3 -right-3 z-10 bg-red-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow animate-bounce">
                         {hotProductItem.stock <= 10 ? `Only ${hotProductItem.stock} Left!` : 'In Stock'}
@@ -494,7 +494,7 @@ export default function Home() {
                       <img
                         src={hotProductItem.images[0]}
                         alt={hotProductItem.name}
-                        className="relative z-10 w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-3xl shadow-2xl shadow-orange-300/30 dark:shadow-orange-900/20"
+                        className="relative z-10 w-56 h-56 sm:w-80 sm:h-80 object-cover rounded-3xl shadow-2xl shadow-orange-300/30 dark:shadow-orange-900/20"
                       />
                     </div>
                   </div>
@@ -596,10 +596,10 @@ export default function Home() {
                 <div className="absolute -top-20 -left-20 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl"></div>
                 <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
 
-                <div className="relative z-10 p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-white">
+                <div className="relative z-10 p-8 sm:p-12 flex flex-col-reverse md:grid md:grid-cols-12 gap-8 items-center text-white">
                   {/* Left: Event Details */}
-                  <div className="md:col-span-7 space-y-6 text-left">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="md:col-span-7 space-y-6 text-center md:text-left mt-6 md:mt-0 w-full">
+                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                       <span className="bg-purple-500/20 text-purple-300 text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border border-purple-400/30">
                         {specialEventData.badgeText || 'Limited Event'}
                       </span>
@@ -615,14 +615,14 @@ export default function Home() {
                       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none text-white">
                         {specialEventData.title}
                       </h2>
-                      <p className="text-sm text-purple-200/90 font-medium max-w-lg leading-relaxed">
+                      <p className="text-sm text-purple-200/90 font-medium max-w-lg leading-relaxed mx-auto md:mx-0">
                         {specialEventData.description}
                       </p>
                     </div>
 
                     {/* Countdown clock */}
                     {specialEventData.endsAt && (
-                      <div className="flex items-center space-x-3 text-xs font-bold">
+                      <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 text-xs font-bold">
                         <span className="text-[10px] font-black uppercase tracking-wider text-purple-300">Time Remaining:</span>
                         {specialEventCountdown && specialEventCountdown.expired ? (
                           <span className="bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-lg">Event Expired</span>
@@ -645,14 +645,14 @@ export default function Home() {
                     )}
 
                     {/* Reveal Promo Coupon Interaction */}
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
                       {specialEventData.discountCode && (
-                        <div className="relative">
+                        <div className="relative w-full sm:w-auto">
                           {!revealCode ? (
                             <button
                               type="button"
                               onClick={() => setRevealCode(true)}
-                              className="inline-flex items-center space-x-2 bg-[#bffd30] hover:bg-[#aee624] text-gray-950 font-extrabold px-6 py-3.5 rounded-full transition shadow-lg cursor-pointer text-xs uppercase"
+                              className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto bg-[#bffd30] hover:bg-[#aee624] text-gray-950 font-extrabold px-6 py-3.5 rounded-full transition shadow-lg cursor-pointer text-xs uppercase"
                             >
                               <Tag className="w-4 h-4" />
                               <span>Reveal Coupon Code</span>
@@ -665,7 +665,7 @@ export default function Home() {
                                 setCopiedCode(true);
                                 setTimeout(() => setCopiedCode(false), 3000);
                               }}
-                              className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-extrabold px-6 py-3.5 rounded-full border border-white/20 transition shadow-inner cursor-pointer text-xs"
+                              className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-extrabold px-6 py-3.5 rounded-full border border-white/20 transition shadow-inner cursor-pointer text-xs"
                             >
                               <span className="bg-[#bffd30] text-gray-950 px-2.5 py-1 rounded-md font-black select-all tracking-wider">
                                 {specialEventData.discountCode}
@@ -678,7 +678,7 @@ export default function Home() {
 
                       <Link
                         href={specialEventData.linkUrl || '/shop'}
-                        className="inline-flex items-center space-x-2 bg-transparent hover:bg-white/10 text-white font-bold px-6 py-3.5 rounded-full border border-white/30 transition text-xs"
+                        className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto bg-transparent hover:bg-white/10 text-white font-bold px-6 py-3.5 rounded-full border border-white/30 transition text-xs"
                       >
                         <span>Shop Event Catalog</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -687,11 +687,11 @@ export default function Home() {
                   </div>
 
                   {/* Right: Large Event Image banner */}
-                  <div className="md:col-span-5 flex justify-center items-center relative">
+                  <div className="md:col-span-5 flex justify-center items-center relative w-full pt-4 md:pt-0">
                     <img
                       src={specialEventData.imageUrl}
                       alt={specialEventData.title}
-                      className="relative z-10 w-full max-w-[280px] sm:max-w-[340px] aspect-[4/3] sm:aspect-square object-cover rounded-3xl shadow-2xl shadow-purple-500/20"
+                      className="relative z-10 w-full max-w-[240px] sm:max-w-[340px] aspect-[4/3] sm:aspect-square object-cover rounded-3xl shadow-2xl shadow-purple-500/20"
                     />
                   </div>
                 </div>
@@ -707,19 +707,19 @@ export default function Home() {
 
                 {/* Header row */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 text-center md:text-left">
                     <span className="inline-flex items-center space-x-1.5 text-[10px] font-black tracking-widest bg-white/20 text-white px-3 py-1 rounded-full uppercase">
                       <Zap className="w-3 h-3" />
                       <span>Flash Sale Active</span>
                     </span>
                     <h2 className="text-3xl font-black tracking-tight text-white mt-1">Hot Discount Deals</h2>
-                    <p className="text-xs text-white/80 dark:text-zinc-400 max-w-sm font-semibold">
+                    <p className="text-xs text-white/80 dark:text-zinc-400 max-w-sm font-semibold mx-auto md:mx-0">
                       Get premium gear at unmatched prices. Limited stocks available for immediate ordering.
                     </p>
                   </div>
 
                   {/* Countdown Timer */}
-                  <div className="flex items-center space-x-2 bg-black/20 dark:bg-zinc-950/50 p-3.5 rounded-2xl border border-white/20 dark:border-zinc-800/40 shrink-0">
+                  <div className="flex items-center justify-center space-x-2 bg-black/20 dark:bg-zinc-950/50 p-3.5 rounded-2xl border border-white/20 dark:border-zinc-800/40 shrink-0">
                     <span className="text-[10px] font-black uppercase tracking-wider text-white/70 dark:text-zinc-400 mr-2">Ends In:</span>
                     <div className="flex space-x-1 font-black text-sm text-white">
                       <span className="bg-white/20 dark:bg-white/10 px-2.5 py-1.5 rounded-lg">{String(timeLeft.hours).padStart(2, '0')}</span>
@@ -732,11 +732,11 @@ export default function Home() {
                 </div>
 
                 {/* Slider with prev / next buttons */}
-                <div className="relative px-8">
+                <div className="relative px-0 sm:px-8">
                   <button
                     onClick={() => setDiscountScrollIdx(prev => Math.max(0, prev - 1))}
                     disabled={discountScrollIdx === 0}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-900 dark:text-white rounded-full p-2 shadow-lg transition disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                    className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-900 dark:text-white rounded-full p-2 shadow-lg transition disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed items-center justify-center"
                     aria-label="Previous"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -744,22 +744,22 @@ export default function Home() {
                   <button
                     onClick={() => setDiscountScrollIdx(prev => Math.min(discountedProducts.length - 1, prev + 1))}
                     disabled={discountScrollIdx >= discountedProducts.length - 1}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-900 dark:text-white rounded-full p-2 shadow-lg transition disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                    className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-900 dark:text-white rounded-full p-2 shadow-lg transition disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed items-center justify-center"
                     aria-label="Next"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   {/* Clipped sliding window */}
-                  <div className="overflow-hidden">
+                  <div className="overflow-x-auto sm:overflow-hidden pb-4 sm:pb-0 hide-scrollbar snap-x snap-mandatory">
                     <div
-                      className="flex gap-5"
-                      style={{ transform: `translateX(-${discountScrollIdx * 285}px)`, transition: 'transform 0.4s cubic-bezier(0.4,0,0.2,1)' }}
+                      className="flex gap-5 transition-transform duration-400 ease-in-out w-max sm:w-auto"
+                      style={{ transform: typeof window !== 'undefined' && window.innerWidth >= 640 ? `translateX(-${discountScrollIdx * 285}px)` : 'none' }}
                     >
                       {discountedProducts.map((product) => (
                         <div
                           key={product.id}
-                          className="bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 rounded-2xl p-4 min-w-[260px] sm:min-w-[280px] shrink-0 border border-gray-100 dark:border-zinc-800 flex flex-col justify-between relative group shadow-lg"
+                          className="snap-center bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 rounded-2xl p-4 w-[260px] sm:min-w-[280px] shrink-0 border border-gray-100 dark:border-zinc-800 flex flex-col justify-between relative group shadow-lg"
                         >
                           <span className="absolute top-3 left-3 z-10 text-[9px] font-black bg-red-500 text-white px-2 py-0.5 rounded-md">
                             -{product.discountPercent}% OFF

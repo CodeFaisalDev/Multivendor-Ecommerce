@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/app/context/AppContext';
-import { Search, Heart, ShoppingBag, User, LogOut, Settings, ChevronDown, Sun, Moon, MapPin } from 'lucide-react';
+import { Search, Heart, ShoppingBag, User, LogOut, Settings, ChevronDown, Sun, Moon, MapPin, Menu } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
@@ -12,6 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 
@@ -160,7 +161,7 @@ export default function Header() {
             </button>
 
             {/* Wishlist Placeholder */}
-            <button className="p-2.5 rounded-full hover:bg-white dark:hover:bg-zinc-900 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition border border-transparent hover:border-gray-200 dark:hover:border-zinc-800">
+            <button className="hidden sm:flex p-2.5 rounded-full hover:bg-white dark:hover:bg-zinc-900 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition border border-transparent hover:border-gray-200 dark:hover:border-zinc-800">
               <Heart className="w-5 h-5" />
             </button>
 
@@ -180,7 +181,7 @@ export default function Header() {
             {/* User Account / Profile Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="p-2.5 rounded-full bg-white dark:bg-zinc-900 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition border border-gray-200 dark:border-zinc-800 shadow-sm flex items-center justify-center cursor-pointer">
+                <button className="hidden sm:flex p-2.5 rounded-full bg-white dark:bg-zinc-900 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition border border-gray-200 dark:border-zinc-800 shadow-sm items-center justify-center cursor-pointer">
                   <User className="w-5 h-5" />
                 </button>
               </DropdownMenuTrigger>
@@ -241,6 +242,114 @@ export default function Header() {
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
+
+            {/* Mobile Menu Toggle */}
+            <div className="md:hidden flex items-center">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2.5 rounded-full bg-white dark:bg-zinc-900 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition border border-gray-200 dark:border-zinc-800 shadow-sm flex items-center justify-center cursor-pointer">
+                    <Menu className="w-5 h-5" />
+                  </button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[85vw] sm:w-[350px] bg-white dark:bg-zinc-950 border-r border-[#e5e8e1]/60 dark:border-zinc-800 p-0 flex flex-col">
+                  <SheetHeader className="p-6 border-b border-[#e5e8e1]/60 dark:border-zinc-800 flex flex-row items-center space-x-2">
+                    <span className="bg-gray-900 dark:bg-white text-white dark:text-black w-8 h-8 rounded-lg flex items-center justify-center font-extrabold shadow-sm">N</span>
+                    <SheetTitle className="font-bold text-2xl tracking-tight text-gray-900 dark:text-gray-50 m-0">nitec.</SheetTitle>
+                  </SheetHeader>
+                  
+                  <div className="flex-1 overflow-y-auto p-6 space-y-8">
+                    {/* Mobile Search */}
+                    <form onSubmit={(e) => { handleSearchSubmit(e); document.body.click(); }} className="relative">
+                      <input
+                        type="text"
+                        placeholder="Search products..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full bg-[#fcfdfa] dark:bg-zinc-900 border border-[#e5e8e1] dark:border-zinc-800 rounded-xl py-3 pl-4 pr-10 text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:border-gray-400 focus:ring-1 focus:ring-gray-300 transition"
+                      />
+                      <button type="submit" className="absolute right-2 top-2 bg-gray-900 dark:bg-zinc-800 text-white rounded-lg p-1.5 transition">
+                        <Search className="w-4 h-4" />
+                      </button>
+                    </form>
+
+                    {/* Mobile Navigation Links */}
+                    <nav className="flex flex-col space-y-4">
+                      <SheetClose asChild>
+                        <Link href="/" className="text-lg font-bold text-gray-900 dark:text-white">Home</Link>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <Link href="/shop" className="text-lg font-bold text-gray-900 dark:text-white">Shop</Link>
+                      </SheetClose>
+                      <div className="pl-4 border-l-2 border-gray-100 dark:border-zinc-800 flex flex-col space-y-3 my-2">
+                        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Categories</p>
+                        {['Headphones', 'Earbuds', 'Mobile', 'Smartwatch', 'VR Gear', 'Accessories'].map((cat) => (
+                          <SheetClose asChild key={cat}>
+                            <Link href={`/shop?category=${encodeURIComponent(cat)}`} className="text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                              {cat}
+                            </Link>
+                          </SheetClose>
+                        ))}
+                      </div>
+                      <SheetClose asChild>
+                        <Link href="/services" className="text-lg font-bold text-gray-900 dark:text-white">Services</Link>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <Link href="/about" className="text-lg font-bold text-gray-900 dark:text-white">About</Link>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <Link href="/contact" className="text-lg font-bold text-gray-900 dark:text-white">Contact</Link>
+                      </SheetClose>
+                    </nav>
+
+                    {/* Mobile Account Section */}
+                    <div className="border-t border-[#e5e8e1]/60 dark:border-zinc-800 pt-6">
+                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Account</p>
+                      {user ? (
+                        <div className="space-y-4">
+                          <div className="flex items-center space-x-3 text-sm font-medium text-gray-900 dark:text-white">
+                            <User className="w-5 h-5 text-gray-500" />
+                            <span className="truncate">{user.email}</span>
+                          </div>
+                          {user.role === 'admin' && (
+                            <SheetClose asChild>
+                              <Link href="/admin" className="flex items-center space-x-3 text-sm font-medium text-blue-600 dark:text-blue-400">
+                                <Settings className="w-5 h-5" />
+                                <span>Admin Dashboard</span>
+                              </Link>
+                            </SheetClose>
+                          )}
+                          <SheetClose asChild>
+                            <Link href="/track-order" className="flex items-center space-x-3 text-sm font-medium text-gray-700 dark:text-gray-300">
+                              <MapPin className="w-5 h-5" />
+                              <span>Track Order</span>
+                            </Link>
+                          </SheetClose>
+                          <SheetClose asChild>
+                            <button onClick={handleLogout} className="flex items-center space-x-3 text-sm font-medium text-red-600 w-full text-left">
+                              <LogOut className="w-5 h-5" />
+                              <span>Sign Out</span>
+                            </button>
+                          </SheetClose>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col space-y-3">
+                          <SheetClose asChild>
+                            <Link href="/login" className="bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-3 rounded-xl text-center shadow-sm">
+                              Sign In
+                            </Link>
+                          </SheetClose>
+                          <SheetClose asChild>
+                            <Link href="/signup" className="bg-[#f7f8f5] dark:bg-zinc-900 text-gray-900 dark:text-white border border-gray-200 dark:border-zinc-800 font-bold py-3 rounded-xl text-center">
+                              Create Account
+                            </Link>
+                          </SheetClose>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </header>
