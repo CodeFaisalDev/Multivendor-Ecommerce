@@ -41,7 +41,11 @@ export async function GET(req: Request) {
       .orderBy(desc(hotProducts.id))
       .limit(1);
 
-    return NextResponse.json({ hotProduct: activeHotProduct[0] || null });
+    return NextResponse.json({ hotProduct: activeHotProduct[0] || null }, {
+      headers: {
+        'Cache-Control': 's-maxage=60, stale-while-revalidate=300'
+      }
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

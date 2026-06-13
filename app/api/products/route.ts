@@ -51,7 +51,11 @@ export async function GET(req: Request) {
       result = result.filter(p => p.isFeatured);
     }
 
-    return NextResponse.json({ products: result });
+    return NextResponse.json({ products: result }, {
+      headers: {
+        'Cache-Control': 's-maxage=60, stale-while-revalidate=300'
+      }
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

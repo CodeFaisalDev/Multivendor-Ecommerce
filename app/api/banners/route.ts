@@ -7,7 +7,11 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   try {
     const result = await db.select().from(banners).where(eq(banners.isActive, true)).orderBy(asc(banners.orderIndex));
-    return NextResponse.json({ banners: result });
+    return NextResponse.json({ banners: result }, {
+      headers: {
+        'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400'
+      }
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

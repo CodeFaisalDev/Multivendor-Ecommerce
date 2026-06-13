@@ -7,7 +7,11 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   try {
     const allSettings = await db.select().from(settings);
-    return NextResponse.json({ settings: allSettings });
+    return NextResponse.json({ settings: allSettings }, {
+      headers: {
+        'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400'
+      }
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
